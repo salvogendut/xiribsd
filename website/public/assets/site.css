@@ -72,6 +72,10 @@ h3 { margin: 1.25rem 0 0.65rem; font-size: 1.4rem; font-weight: 550; letter-spac
 .download-placeholder p + p { margin-top: 0.75rem; }
 .download-placeholder a:hover { color: #153f32; }
 .download-placeholder a:focus-visible { outline-color: #234f3c; }
+.release-notes { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #819681; }
+.release-notes h4 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.release-notes ul { margin: 0.75rem 0 1rem; padding-left: 1.25rem; color: #3b5042; }
+.release-notes li + li { margin-top: 0.6rem; }
 footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; border-top: 1px solid var(--line); margin: 0 calc(-1 * var(--gutter)); padding: 2rem var(--gutter) 2.5rem; background: #11372c; border-radius: 0 0 8px 8px; color: var(--muted); font-size: 0.875rem; }
 .footer-brand { color: var(--text); font-weight: 650; margin-right: 0.8rem; }
 
