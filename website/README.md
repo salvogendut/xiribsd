@@ -3,10 +3,10 @@
 Static scaffolding for `https://xiribsd.org`, hosted by Apache on
 `kimcarsons`. Serve only `public/`; it needs no build tools, JavaScript,
 database or third-party assets. The Downloads section links to the development
-ISO and its SHA-256 checksum file on Google Drive, supplied by the owner on 2026-11-28:
+ISO and its SHA-256 checksum file on Google Drive, supplied by the owner on 2026-12-05:
 
-- [xiribsd-11.99.11-01-2026-11-28.iso](https://drive.google.com/file/d/1T14XH7FiAK1jsVfD4J17txJuYsIVxKAf/view?usp=sharing)
-- [xiribsd-11.99.11-01-2026-11-28.iso.sha256](https://drive.google.com/file/d/1LBHw3qaRXbsRccj2Z-HCmQliTl1M_J9u/view?usp=sharing)
+- [xiribsd-11.99.11-04-2026-12-05.iso](https://drive.google.com/file/d/1JsBpLI_YD3kMnDge-5BNJFu1PokJdA9A/view?usp=drive_link)
+- [xiribsd-11.99.11-04-2026-12-05.iso.sha256](https://drive.google.com/file/d/1W1yQjjYMERK0f4PrfSiOUlxt4hZBm6Pt/view?usp=drive_link)
 
 Release images are distributed externally and are not stored on `kimcarsons`.
 
@@ -68,6 +68,18 @@ refreshed on 2026-11-28 against Xiri
 [`faac098`](https://github.com/salvogendut/xiri/commit/faac098404d02e143532736f916cf0baaa7fd2a0),
 including `docs/results/2026-11-28-indy-installer.md`. The November 27 source
 lock remains documented explicitly as a historical installer recipe.
+
+Revision 04 download references, standalone hostname guidance and the short
+homepage release summary were refreshed on 2026-12-05 from Xiri commit
+[`4c8f603`](https://github.com/salvogendut/xiri/commit/4c8f60370da94ad7fccc506395a2c135c4cdd05b),
+using `docs/results/2026-12-05-indy-installer.md`,
+`docs/results/2026-12-04-indy-recorder.md`,
+`docs/results/2026-12-05-indy-mic-dumpster.md`, and
+`docs/INSTALL-INDY-PRISMATIC.md`. These were read from the recorded
+`topic/indy-installer-04` revision because the sibling checkout was on an
+earlier branch. New release-note links pin that commit. Camera and movie
+results are scoped to the 6.5.22f Indy donor, and the known playback-clock
+mismatch is retained alongside the summary.
 
 The standalone IRIS route was added from `../iris` at commit
 [`727f877`](https://github.com/salvogendut/iris/commit/727f877098ebf4002689c466668992f1c1092100),
