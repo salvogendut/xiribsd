@@ -315,7 +315,7 @@ mount -r -t ffs /dev/sd1c /mnt/donors
               <pre tabindex="0"><code class="language-sh">scripts/build-xiribsd-iso.py --work .work/native-indy --xiri-version 04</code></pre>
               <p>The baseline builder names the ISO from the prepared NetBSD version, XiriBSD revision, and workstation’s local build date. Use <code>--output-dir</code> to choose another destination.</p>
               <p>The builder records its source revisions and recipe hashes in <code>.work/native-indy/sources.json</code> and reuses that lock on retry. Archive it alongside the ISO. To reproduce the <strong>earlier November 27 donor-profiles installer</strong>, use <a href="https://github.com/salvogendut/xiri/blob/main/lab/native-iso/indy-owner-donors-20261127.json">the five-profile installer lock</a> with the Xiri recipe revision recorded in its <code>xiri</code> field, passing the lock file with <code>--lock</code>. That historical builder takes an explicit <code>--output /path/to/image.iso</code>. The earlier <code>indy-xiriprep-20261127.json</code> lock reproduces the two-profile installer.</p>
-              <p>See the <a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRI-INSTALLATION.md#build-the-native-indy-iso">full build instructions</a> for source preparation, toolchain reuse, and Toolbox options.</p>
+              <p>See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/XIRI-INSTALLATION.md#build-the-native-indy-iso">full build instructions</a> for source preparation, toolchain reuse, and Toolbox options.</p>
               <h3>Rebuild the tools CD</h3>
               <p class="command-context">On the workstation, from the Xiri checkout:</p>
               <pre tabindex="0"><code class="language-sh">python3 scripts/package-xiriprep-tools.py installer.iso tools.iso</code></pre>
@@ -326,10 +326,10 @@ mount -r -t ffs /dev/sd1c /mnt/donors
               <h2 id="sources-title">Source documentation</h2>
               <p>This howto adapts the Xiri installation documentation and IRIS user guides reviewed on 27 November 2026, with account instructions refreshed on November 28 and standalone Indy defaults on December 5. Download references, graphics selection, memory guidance, and build instructions were updated for revision 05 on December 16 using the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md">recorded release documentation</a>. Follow the source guides for subsequent changes and additional detail:</p>
               <ul>
-                <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/INSTALL-INDY-PRISMATIC.md">Install XiriBSD on an Indy in Prismatic</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/INSTALL-INDY-PRISMATIC.md">Install XiriBSD revision 05 on an Indy in Prismatic</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRIPREP.md">Prepare an IRIX desktop account with xiriprep</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/results/2026-11-27-owner-donors.md">Independent donor qualification and tools update results</a></li>
-                <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRI-INSTALLATION.md">Reproducible Xiri installation and native ISO builds</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/XIRI-INSTALLATION.md">Reproducible Xiri installation and native ISO builds for revision 05</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/NATIVE-PACKAGE.md#switching-between-the-stock-and-xiri-kernels">Stock-kernel recovery and rollback</a></li>
                 <li><a href="https://github.com/salvogendut/iris/blob/xiri/HELP.md">Standalone IRIS configuration, keyboard controls, and validation</a></li>
                 <li><a href="https://github.com/salvogendut/iris/blob/xiri/FEATURES.md">IRIS build features and configuration reference</a></li>
