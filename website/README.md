@@ -3,10 +3,10 @@
 Static scaffolding for `https://xiribsd.org`, hosted by Apache on
 `kimcarsons`. Serve only `public/`; it needs no build tools, JavaScript,
 database or third-party assets. The Downloads section links to the development
-ISO and its SHA-256 checksum file on Google Drive, supplied by the owner on 2026-12-05:
+ISO and its SHA-256 checksum file on Google Drive, supplied by the owner on 2026-12-16:
 
-- [xiribsd-11.99.11-04-2026-12-05.iso](https://drive.google.com/file/d/1JsBpLI_YD3kMnDge-5BNJFu1PokJdA9A/view?usp=drive_link)
-- [xiribsd-11.99.11-04-2026-12-05.iso.sha256](https://drive.google.com/file/d/1W1yQjjYMERK0f4PrfSiOUlxt4hZBm6Pt/view?usp=drive_link)
+- [xiribsd-11.99.11-05-2026-12-16.iso](https://drive.google.com/file/d/1FQbEFeRMtfGlc6DmJgWo92TJyxnf7BtI/view?usp=drive_link)
+- [xiribsd-11.99.11-05-2026-12-16.iso.sha256](https://drive.google.com/file/d/1fH8OVG3u5ItELWdJWU4pcs4OkWJLw2Ko/view?usp=drive_link)
 
 Release images are distributed externally and are not stored on `kimcarsons`.
 
@@ -77,9 +77,26 @@ using `docs/results/2026-12-05-indy-installer.md`,
 `docs/results/2026-12-05-indy-mic-dumpster.md`, and
 `docs/INSTALL-INDY-PRISMATIC.md`. These were read from the recorded
 `topic/indy-installer-04` revision because the sibling checkout was on an
-earlier branch. New release-note links pin that commit. Camera and movie
-results are scoped to the 6.5.22f Indy donor, and the known playback-clock
-mismatch is retained alongside the summary.
+earlier branch. That summary scoped camera and movie results to the 6.5.22f
+Indy donor and noted the playback-clock mismatch.
+
+Revision 05 download references and the homepage summary were refreshed on
+2026-12-16 from Xiri commit
+[`6802b28`](https://github.com/salvogendut/xiri/commit/6802b285b0360c3b9566e4ff387386b4616337a7)
+on `topic/indy-iso-rev05`, using `README.md`,
+`docs/results/2026-12-16-indy-installer.md`,
+`docs/INSTALL-INDY-PRISMATIC.md`, and `docs/XIRI-INSTALLATION.md`.
+The release links pin that documentation revision. The summary covers
+experimental 3D acceleration on emulated 24-bit Newport, Open Inventor/Maze
+checks with separately supplied SGI software, and reading original EFS
+Applications CDs. It identifies the three tested donors and the RGB444
+display precision without claiming physical-hardware support.
+
+The installation guide now includes the persistent renderer selector,
+stopping xdm before changing modes, the standard renderer's swap-space
+limits, and the tested revision 05 composition recipe. It distinguishes
+that recipe from a new baseline source build and makes clear that updating
+the importer alone does not update the graphics stack.
 
 The standalone IRIS route was added from `../iris` at commit
 [`727f877`](https://github.com/salvogendut/iris/commit/727f877098ebf4002689c466668992f1c1092100),
