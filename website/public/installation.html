@@ -34,9 +34,9 @@
           <p class="eyebrow">SGI Indy · Prismatic or IRIS</p>
           <h1>Installation howto</h1>
           <p class="guide-summary">Install native XiriBSD first. Then run <code>xiriprep</code> on the installed system to prepare an IRIX desktop from your own donor image.</p>
-          <p class="guide-meta">Updated <time datetime="2026-12-05">5 December 2026</time> · Based on the Xiri and IRIS documentation</p>
+          <p class="guide-meta">Updated <time datetime="2026-12-16">16 December 2026</time> · Based on the Xiri and IRIS documentation</p>
           <div class="guide-notice">
-            <p><strong>Development media.</strong> The 5 December revision 04 Indy installer ISO and its SHA-256 checksum file are available from Google Drive through <a href="./#downloads">Downloads</a>. See the <a href="./#release-notes">release highlights</a> for recent changes. This guide covers Indy emulation; physical workstation testing is still ahead.</p>
+            <p><strong>Development media.</strong> The 16 December revision 05 Indy installer ISO and its SHA-256 checksum file are available from Google Drive through <a href="./#downloads">Downloads</a>. See the <a href="./#release-notes">release highlights</a> for recent changes. This release enables experimental 3D acceleration on emulated 24-bit Newport. Physical hardware and other graphics configurations have not been qualified.</p>
           </div>
           <div class="guide-notice">
             <p><strong>IRIX disclaimer.</strong> We do not share, distribute, or host any proprietary IRIX code or any other part of IRIX. Our work is limited to providing an IRIX compatibility layer for NetBSD. Original IRIX executables, libraries, fonts, and artwork must come from your own installed donor image. <a href="./#disclaimer">Read the project disclaimer</a>.</p>
@@ -51,6 +51,7 @@
               <li><a href="#prismatic-setup">Set up Prismatic</a></li>
               <li><a href="#iris-install">Set up standalone IRIS</a></li>
               <li><a href="#fresh-install">Install XiriBSD</a></li>
+              <li><a href="#newport-renderer">Choose the Newport renderer</a></li>
               <li><a href="#existing-indy">Use an existing Indy</a></li>
               <li><a href="#import-donor">Import your IRIX desktop</a></li>
               <li><a href="#first-login">Reboot and log in</a></li>
@@ -65,14 +66,14 @@
               <h2 id="before-title">Before you start</h2>
               <p>You can complete the native installation with just the ISO and a blank disk. The installer provides NetBSD, the Xiri compatibility module, native tools, and donor profiles; the first login opens native <strong>ctwm</strong>. All original IRIX executables, libraries, fonts, and desktop artwork come from your donor disk when you later run <code>xiriprep</code>.</p>
               <ul>
-                <li><a href="https://github.com/salvogendut/prismatic">Prismatic</a> or <a href="https://github.com/techomancer/iris">IRIS</a>, configured as an Indy with an R4400 or R5000 CPU, 256 MiB of RAM, and Newport graphics.</li>
-                <li>The installer <code>xiribsd-11.99.11-04-2026-12-05.iso</code>, available with its <code>.iso.sha256</code> checksum file in <a href="./#downloads">Downloads</a>.</li>
+                <li><a href="https://github.com/salvogendut/prismatic">Prismatic</a> or <a href="https://github.com/techomancer/iris">IRIS</a>, configured as an Indy with an R4400 or R5000 CPU, 256 MiB of RAM, and 24-bit Newport graphics.</li>
+                <li>The installer <code>xiribsd-11.99.11-05-2026-12-16.iso</code>, available with its <code>.iso.sha256</code> checksum file in <a href="./#downloads">Downloads</a>.</li>
                 <li>A new, blank 6144 MiB raw disk for XiriBSD. The installer will format this disk.</li>
                 <li>For the optional IRIX desktop, a standalone CHD or raw whole-disk image matching a supported donor profile. The reference releases are <strong>6.5.22f</strong> and <strong>6.5.30f</strong>; the current installer also recognizes the independently distributed <strong>SuperIRIX Indy 6.5.22m</strong>.</li>
               </ul>
               <p>Download the ISO and its checksum file into the same directory, then verify the image before attaching it.</p>
               <p class="command-context">On a Linux workstation, from the download directory:</p>
-              <pre tabindex="0"><code class="language-sh">sha256sum -c xiribsd-11.99.11-04-2026-12-05.iso.sha256</code></pre>
+              <pre tabindex="0"><code class="language-sh">sha256sum -c xiribsd-11.99.11-05-2026-12-16.iso.sha256</code></pre>
               <p>Proceed when the check reports <strong>OK</strong>. Prismatic is built on the IRIS emulator core. Choose either <a href="#prismatic-setup">Prismatic’s settings menus</a> or <a href="#iris-install">vanilla IRIS’s standalone window and TOML configuration</a>, then follow the same guest installation and donor-import steps.</p>
               <p>The same native installer includes all five desktop profiles below. Each installed system uses one donor release; keep separate system disks for 6.5.22f, 6.5.22m, and 6.5.30f.</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="Qualified donor profiles and Indy targets">
@@ -88,7 +89,7 @@
                 </table>
               </div>
               <p>These profiles cover specific tested desktop resources. A matching release number alone does not establish compatibility with every installed disk. See the <a href="https://github.com/salvogendut/xiri/blob/main/docs/results/2026-11-27-owner-donors.md">donor comparison and qualification results</a>.</p>
-              <p>Already installed an earlier XiriBSD Indy ISO, including <code>xiribsd-indy-native-11.99.11.iso</code> or <code>xiribsd-indy-xiriprep-11.99.11.iso</code>? Keep your disk and follow <a href="#existing-indy">the tools-CD route</a> for the current profiles.</p>
+              <p>Already installed an earlier XiriBSD Indy ISO, including <code>xiribsd-indy-native-11.99.11.iso</code> or <code>xiribsd-indy-xiriprep-11.99.11.iso</code>? Keep your disk and follow <a href="#existing-indy">the tools-CD route</a> for the current profiles. That route leaves the installed graphics stack in place.</p>
             </section>
 
             <section class="guide-section" id="prismatic-setup" aria-labelledby="prismatic-title">
@@ -98,9 +99,9 @@
                 <table class="guide-table">
                   <thead><tr><th scope="col">Location</th><th scope="col">Settings</th></tr></thead>
                   <tbody>
-                    <tr><th scope="row">General</th><td>Indy; R4400 or R5000; 256 MiB RAM; default Newport graphics; <strong>Graphics</strong> console; <strong>PROM boot: Keep existing</strong>.</td></tr>
+                    <tr><th scope="row">General</th><td>Indy; R4400 or R5000; 256 MiB RAM; default 24-bit Newport graphics; <strong>Graphics</strong> console; <strong>PROM boot: Keep existing</strong>.</td></tr>
                     <tr><th scope="row">Media: SCSI ID 1</th><td>Choose <strong>New disk…</strong>, select <strong>Raw</strong>, enter <strong>6144 MiB</strong>, and choose a new filename such as <code>xiribsd-indy.raw</code>. Select <strong>Create disk and attach to draft</strong>.</td></tr>
-                    <tr><th scope="row">Media: SCSI ID 6</th><td>Attach <code>xiribsd-11.99.11-04-2026-12-05.iso</code> as the <strong>CD-ROM</strong>.</td></tr>
+                    <tr><th scope="row">Media: SCSI ID 6</th><td>Attach <code>xiribsd-11.99.11-05-2026-12-16.iso</code> as the <strong>CD-ROM</strong>.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -147,7 +148,7 @@ overlay = false
 [[devices]]
 type = "cdrom"
 at = "scsi0/t6"
-path = "/absolute/path/to/xiribsd-11.99.11-04-2026-12-05.iso"</code></pre>
+path = "/absolute/path/to/xiribsd-11.99.11-05-2026-12-16.iso"</code></pre>
               <p>The default build includes the Indy PROM. The disk receives writes directly because <code>overlay = false</code>. Keep deferred SCSI interrupts enabled for NetBSD. Relative paths resolve from the directory where you launch IRIS, so always run this machine from <code>xiribsd-indy</code>.</p>
               <p class="command-context">On your workstation, from the new Indy directory:</p>
               <pre tabindex="0"><code class="language-sh">/absolute/path/to/iris/target/release/iris --validate --config iris.toml
@@ -168,7 +169,7 @@ path = "/absolute/path/to/xiribsd-11.99.11-04-2026-12-05.iso"</code></pre>
               <p>The <code>6</code> matches the CD-ROM’s SCSI ID. If you attached it at ID 4, use <code>cdrom(4)</code> instead. The installer displays Newport’s black-to-green gradient.</p>
               <h3>Run sysinst</h3>
               <ol>
-                <li>Choose <strong>Install NetBSD to hard disk</strong>. Confirm that <code>sd0</code> is your new <strong>6 GiB</strong> disk before formatting it, then accept the default partition sizes.</li>
+                <li>Choose <strong>Install NetBSD to hard disk</strong>. Confirm that <code>sd0</code> is your new <strong>6 GiB</strong> disk before formatting it. The default partition sizes worked for the accelerated desktop. For repeated OpenGL tests with the standard renderer, allow extra swap space; the project tested an additional 256 MiB. See the <a href="#newport-renderer">renderer notes</a>.</li>
                 <li>Choose <strong>Full installation</strong> and <strong>CD-ROM / DVD</strong>. If prompted for the set directory, enter <code>sgimips/binary/sets</code>. Wait for all <strong>15 sets</strong> to unpack.</li>
                 <li>Set the root password. In the configuration menu, set <strong>Enable xdm (X Display Manager)</strong> to <strong>YES</strong> and create your regular login account.</li>
                 <li>Select <strong>Finished configuring</strong>, then <strong>Exit Install System</strong>. At the installer’s <code>#</code> prompt, enter <code>halt</code> and wait for the disk to unmount.</li>
@@ -186,6 +187,21 @@ boot</code></pre>
               <p>This installer includes <code>xiriprep</code>. Continue to <a href="#import-donor">donor import</a> to select the IRIX desktop for your account.</p>
             </section>
 
+            <section class="guide-section" id="newport-renderer" aria-labelledby="renderer-title">
+              <h2 id="renderer-title">Choose the Newport renderer</h2>
+              <p>Revision 05 starts xdm with experimental Newport 3D acceleration enabled. The fast path applies to eligible indirect GLX draws on emulated 24-bit Newport; Mesa handles geometry, depth, and other drawing. Accelerated display buffers use RGB444 color, while X11 readback retains RGB888. These tests do not establish support for physical Indys, 8-bit Newport, or other graphics boards.</p>
+              <p class="command-context">Inside the installed XiriBSD guest, check the selected renderer:</p>
+              <pre tabindex="0"><code class="language-sh">/usr/local/sbin/xiri-newport status</code></pre>
+              <p>The initial setting is <code>accelerated</code>. If rendering causes trouble, log out first. From a text or serial console as root, stop xdm before switching to <code>standard</code>. Stopping xdm ends any active desktop session.</p>
+              <p class="command-context">In a root shell on the guest’s text or serial console:</p>
+              <pre tabindex="0"><code class="language-sh">/etc/rc.d/xdm stop
+/usr/local/sbin/xiri-newport standard
+/etc/rc.d/xdm start</code></pre>
+              <p>To switch back, repeat those steps with <code>accelerated</code> in place of <code>standard</code>. The selection survives restarts. Standard mode retains the Xorg software rendering fix for Open Inventor.</p>
+              <p>Repeated standard-renderer OpenGL tests nearly filled the default 32 MiB swap area. Tests with an additional 256 MiB of swap completed two renderer-switch cycles on both reference releases. See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md#swap-and-repeated-switches">memory measurements and limits</a>.</p>
+              <p>SGI Maze and other proprietary demos are separate software; they are not included in the ISO or installed by changing the renderer. The <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md#graphics-and-cd-results">release checks</a> cover Maze under 4Dwm and read-only access to original SGI Applications CDs in EFS format on both reference releases.</p>
+            </section>
+
             <section class="guide-section" id="existing-indy" aria-labelledby="existing-title">
               <h2 id="existing-title">Use an existing Indy</h2>
               <p>If your disk was installed from an earlier native or xiriprep ISO, update the tools and profiles without reinstalling. Boot that disk at SCSI ID 1. Attach <code>.work/images/xiriprep-indy-operator-tools.iso</code> through Prismatic’s <strong>F9 / Media / SCSI ID 6 / CD-ROM</strong> or <a href="#iris-media">IRIS’s CD picker</a>. Keep the previous tools CD and back up any customized installed tools before updating.</p>
@@ -194,7 +210,7 @@ boot</code></pre>
 mount -r -t cd9660 /dev/cd0a /cdrom
 (cd / &amp;&amp; tar -xzpf /cdrom/xiriprep.tgz)
 umount /cdrom</code></pre>
-              <p>Eject the tools CD, then attach your donor media. The current <code>xiribsd-11.99.11-04-2026-12-05.iso</code> includes the desktop importer and profiles, with the recorder supplement for the 6.5.22f Indy donor and its own desktop and audio plan for the O2-derived 6.5.30f donor. See the <a href="https://github.com/salvogendut/xiri/blob/4c8f60370da94ad7fccc506395a2c135c4cdd05b/docs/results/2026-12-05-indy-installer.md">revision 04 contents and qualification results</a>. Updating preparation tools alone does not install the new kernel and matching compatibility module.</p>
+              <p>Eject the tools CD, then attach your donor media. The current <code>xiribsd-11.99.11-05-2026-12-16.iso</code> retains revision 04’s desktop importer and profiles, with the recorder supplement for the 6.5.22f Indy donor and its own desktop and audio plan for the O2-derived 6.5.30f donor. See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md">revision 05 contents and qualification results</a>. Updating preparation tools alone leaves the kernel, compatibility module, and graphics stack unchanged; it does not enable revision 05’s Newport acceleration.</p>
               <h3>Revert the tools update</h3>
               <p>To return to the previous donor-profiles tools, reinstall <code>xiriprep-indy-donor-profiles-tools.iso</code> using the same commands. Account group memberships are stored separately in NetBSD’s <code>/etc/group</code>.</p>
               <p>If you previously used <code>xiriprep-indy-desktop-tools.iso</code>, reattach that CD and repeat the mount and extraction above. Restore customized tools from your backup. Follow the <a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRIPREP.md#revert-the-tools-update">rollback instructions and hash checks</a> to remove the three added profiles only when they still match their shipped contents.</p>
@@ -287,11 +303,19 @@ mount -r -t ffs /dev/sd1c /mnt/donors
             <section class="guide-section" id="build-media" aria-labelledby="build-title">
               <h2 id="build-title">Build the media</h2>
               <p>Developers can build the native ISO from the Xiri checkout on a Linux workstation. The documented requirements include Python 3.11+, Git 2.38+, CMake 3.19+, <code>genisoimage</code>, <code>isoinfo</code>, C and C++ compilers, the NetBSD cross-build prerequisites, and access to the pinned libchdr, FAM, and pkgsrc sources.</p>
+              <h3>Recreate revision 05 from the tested native binaries</h3>
+              <p>Use NetBSD-xiri at <code>060462d9d8ff211afb1facf8ff6e25fbb09ce850</code> and an existing NetBSD tools directory. Keep the revision 04 ISO, EFS and Xorg update CDs, and native Newport archive at the paths listed in the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/lab/native-iso/compose-rev05.py">revision 05 composition script</a>. It verifies the input hashes and assembles the ISO, SHA-256 file, and source record without an IRIX donor. Choose an empty output directory.</p>
+              <p class="command-context">On the workstation, from the Xiri revision containing that recipe:</p>
+              <pre tabindex="0"><code class="language-sh">lab/native-iso/compose-rev05.py --tools .work/netbsd-irix-build/tools \
+  --src ../NetBSD-xiri --inputs .work --output-dir .work/revision05-rebuild</code></pre>
+              <p>Archive the adjacent <code>.iso.sources.json</code> with the ISO. See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md#native-inputs-and-readback">recorded native inputs and verification results</a>.</p>
+              <h3>Build a new baseline from source</h3>
+              <p>This command builds the standard NetBSD and Xiri components. Changing <code>--xiri-version</code> to <code>05</code> alone does not apply the revision 05 graphics bundle.</p>
               <p class="command-context">On the workstation, from the Xiri checkout:</p>
               <pre tabindex="0"><code class="language-sh">scripts/build-xiribsd-iso.py --work .work/native-indy --xiri-version 04</code></pre>
-              <p>The builder names the ISO from the prepared NetBSD version, XiriBSD revision, and workstation’s local build date. Use <code>--output-dir</code> to choose another destination. Attach the generated ISO in the fresh-install steps above.</p>
-              <p>The builder records its source revisions and recipe hashes in <code>.work/native-indy/sources.json</code> and reuses that lock on retry. Archive it alongside the ISO. To reproduce the <strong>earlier November 27 donor-profiles installer</strong>, use <a href="https://github.com/salvogendut/xiri/blob/main/lab/native-iso/indy-owner-donors-20261127.json">the five-profile installer lock</a> with the Xiri recipe revision recorded in its <code>xiri</code> field, passing the lock file with <code>--lock</code>. That historical builder takes an explicit <code>--output /path/to/image.iso</code>. The earlier <code>indy-xiriprep-20261127.json</code> lock reproduces the two-profile installer. Revision 04’s <a href="https://github.com/salvogendut/xiri/blob/4c8f60370da94ad7fccc506395a2c135c4cdd05b/docs/results/2026-12-05-indy-installer.md#contents-and-provenance">component revisions</a> are recorded separately.</p>
-              <p>See the <a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRI-INSTALLATION.md#build-the-native-indy-iso">full build instructions</a> for source preparation, toolchain reuse, and Toolbox options.</p>
+              <p>The baseline builder names the ISO from the prepared NetBSD version, XiriBSD revision, and workstation’s local build date. Use <code>--output-dir</code> to choose another destination.</p>
+              <p>The builder records its source revisions and recipe hashes in <code>.work/native-indy/sources.json</code> and reuses that lock on retry. Archive it alongside the ISO. To reproduce the <strong>earlier November 27 donor-profiles installer</strong>, use <a href="https://github.com/salvogendut/xiri/blob/main/lab/native-iso/indy-owner-donors-20261127.json">the five-profile installer lock</a> with the Xiri recipe revision recorded in its <code>xiri</code> field, passing the lock file with <code>--lock</code>. That historical builder takes an explicit <code>--output /path/to/image.iso</code>. The earlier <code>indy-xiriprep-20261127.json</code> lock reproduces the two-profile installer.</p>
+              <p>See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/XIRI-INSTALLATION.md#build-the-native-indy-iso">full build instructions</a> for source preparation, toolchain reuse, and Toolbox options.</p>
               <h3>Rebuild the tools CD</h3>
               <p class="command-context">On the workstation, from the Xiri checkout:</p>
               <pre tabindex="0"><code class="language-sh">python3 scripts/package-xiriprep-tools.py installer.iso tools.iso</code></pre>
@@ -300,12 +324,12 @@ mount -r -t ffs /dev/sd1c /mnt/donors
 
             <section class="guide-section" id="source-docs" aria-labelledby="sources-title">
               <h2 id="sources-title">Source documentation</h2>
-              <p>This howto adapts the Xiri installation documentation and IRIS user guides reviewed on 27 November 2026, with account instructions refreshed on November 28 and media references and standalone Indy defaults updated for revision 04 on December 5. Follow the source guides for subsequent changes and additional detail:</p>
+              <p>This howto adapts the Xiri installation documentation and IRIS user guides reviewed on 27 November 2026, with account instructions refreshed on November 28 and standalone Indy defaults on December 5. Download references, graphics selection, memory guidance, and build instructions were updated for revision 05 on December 16 using the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md">recorded release documentation</a>. Follow the source guides for subsequent changes and additional detail:</p>
               <ul>
-                <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/INSTALL-INDY-PRISMATIC.md">Install XiriBSD on an Indy in Prismatic</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/INSTALL-INDY-PRISMATIC.md">Install XiriBSD revision 05 on an Indy in Prismatic</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRIPREP.md">Prepare an IRIX desktop account with xiriprep</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/results/2026-11-27-owner-donors.md">Independent donor qualification and tools update results</a></li>
-                <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRI-INSTALLATION.md">Reproducible Xiri installation and native ISO builds</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/XIRI-INSTALLATION.md">Reproducible Xiri installation and native ISO builds for revision 05</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/NATIVE-PACKAGE.md#switching-between-the-stock-and-xiri-kernels">Stock-kernel recovery and rollback</a></li>
                 <li><a href="https://github.com/salvogendut/iris/blob/xiri/HELP.md">Standalone IRIS configuration, keyboard controls, and validation</a></li>
                 <li><a href="https://github.com/salvogendut/iris/blob/xiri/FEATURES.md">IRIS build features and configuration reference</a></li>
