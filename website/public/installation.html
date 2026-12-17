@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#24594f">
-    <meta name="description" content="Install XiriBSD on an emulated SGI Indy in Prismatic or standalone IRIS, then use xiriprep to prepare an IRIX desktop from your own donor image.">
+    <meta name="description" content="Install XiriBSD on an emulated SGI Indy in Prismatic or standalone IRIS, then prepare an IRIX desktop from your own donor image or original SGI CDs.">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Installation howto — XiriBSD">
-    <meta property="og:description" content="From a fresh Indy disk to native NetBSD and an IRIX desktop: Prismatic or standalone IRIS setup, installation, and xiriprep donor import.">
+    <meta property="og:description" content="From a fresh Indy disk to native NetBSD and an IRIX desktop: Prismatic or standalone IRIS setup, donor or original-CD import, and SGI Software Manager.">
     <meta property="og:url" content="https://xiribsd.org/installation.html">
     <meta property="og:image" content="https://xiribsd.org/assets/xiri-logo.png">
     <link rel="canonical" href="https://xiribsd.org/installation.html">
@@ -33,13 +33,13 @@
         <header class="guide-header">
           <p class="eyebrow">SGI Indy · Prismatic or IRIS</p>
           <h1>Installation howto</h1>
-          <p class="guide-summary">Install native XiriBSD first. Then run <code>xiriprep</code> on the installed system to prepare an IRIX desktop from your own donor image.</p>
-          <p class="guide-meta">Updated <time datetime="2026-12-16">16 December 2026</time> · Based on the Xiri and IRIS documentation</p>
+          <p class="guide-summary">Install native XiriBSD first. Then run <code>xiriprep</code> on the installed system to prepare an IRIX desktop from your own installed donor image or original SGI installation CDs.</p>
+          <p class="guide-meta">Updated <time datetime="2026-12-17">17 December 2026</time> · Based on the Xiri and IRIS documentation</p>
           <div class="guide-notice">
-            <p><strong>Development media.</strong> The 16 December revision 05 Indy installer ISO and its SHA-256 checksum file are available from Google Drive through <a href="./#downloads">Downloads</a>. See the <a href="./#release-notes">release highlights</a> for recent changes. This release enables experimental 3D acceleration on emulated 24-bit Newport. Physical hardware and other graphics configurations have not been qualified.</p>
+            <p><strong>Development media.</strong> The 17 December revision 08 Indy installer ISO and its SHA-256 checksum file are available from Google Drive through <a href="./#downloads">Downloads</a>. It includes both import methods and retains experimental 3D acceleration on emulated 24-bit Newport. See the <a href="./#release-notes">release highlights</a>. Physical hardware and other graphics configurations have not been qualified.</p>
           </div>
           <div class="guide-notice">
-            <p><strong>IRIX disclaimer.</strong> We do not share, distribute, or host any proprietary IRIX code or any other part of IRIX. Our work is limited to providing an IRIX compatibility layer for NetBSD. Original IRIX executables, libraries, fonts, and artwork must come from your own installed donor image. <a href="./#disclaimer">Read the project disclaimer</a>.</p>
+            <p><strong>IRIX disclaimer.</strong> We do not share, distribute, or host any proprietary IRIX code or any other part of IRIX. Our work is limited to providing an IRIX compatibility layer for NetBSD. Original IRIX executables, libraries, fonts, and artwork must come from your own installed donor image or original SGI installation CDs. <a href="./#disclaimer">Read the project disclaimer</a>.</p>
           </div>
         </header>
 
@@ -53,8 +53,10 @@
               <li><a href="#fresh-install">Install XiriBSD</a></li>
               <li><a href="#newport-renderer">Choose the Newport renderer</a></li>
               <li><a href="#existing-indy">Use an existing Indy</a></li>
-              <li><a href="#import-donor">Import your IRIX desktop</a></li>
+              <li><a href="#original-cds">Import from original IRIX CDs</a></li>
+              <li><a href="#import-donor">Import from a donor disk</a></li>
               <li><a href="#first-login">Reboot and log in</a></li>
+              <li><a href="#install-software">Install software from 4Dwm</a></li>
               <li><a href="#accounts-and-storage">Accounts and storage</a></li>
               <li><a href="#build-media">Build the media</a></li>
               <li><a href="#source-docs">Source documentation</a></li>
@@ -64,18 +66,18 @@
           <article class="guide-content" aria-label="XiriBSD installation instructions">
             <section class="guide-section" id="before-you-start" aria-labelledby="before-title">
               <h2 id="before-title">Before you start</h2>
-              <p>You can complete the native installation with just the ISO and a blank disk. The installer provides NetBSD, the Xiri compatibility module, native tools, and donor profiles; the first login opens native <strong>ctwm</strong>. All original IRIX executables, libraries, fonts, and desktop artwork come from your donor disk when you later run <code>xiriprep</code>.</p>
+              <p>You can complete the native installation with just the ISO and a blank disk. The installer provides NetBSD, the Xiri compatibility module, native tools, and import profiles; the first login opens native <strong>ctwm</strong>. All original IRIX executables, libraries, fonts, and desktop artwork come from your own media when you later run <code>xiriprep</code>.</p>
               <ul>
                 <li><a href="https://github.com/salvogendut/prismatic">Prismatic</a> or <a href="https://github.com/techomancer/iris">IRIS</a>, configured as an Indy with an R4400 or R5000 CPU, 256 MiB of RAM, and 24-bit Newport graphics.</li>
-                <li>The installer <code>xiribsd-11.99.11-05-2026-12-16.iso</code>, available with its <code>.iso.sha256</code> checksum file in <a href="./#downloads">Downloads</a>.</li>
+                <li>The installer <code>xiribsd-11.99.11-08-2026-12-17.iso</code>, available with its <code>.iso.sha256</code> checksum file in <a href="./#downloads">Downloads</a>.</li>
                 <li>A new, blank 6144 MiB raw disk for XiriBSD. The installer will format this disk.</li>
-                <li>For the optional IRIX desktop, a standalone CHD or raw whole-disk image matching a supported donor profile. The reference releases are <strong>6.5.22f</strong> and <strong>6.5.30f</strong>; the current installer also recognizes the independently distributed <strong>SuperIRIX Indy 6.5.22m</strong>.</li>
+                <li>For the optional IRIX desktop, either the <a href="#original-cds">original CD set</a> for <strong>6.5.22f</strong> or <strong>6.5.30f</strong>, or a standalone CHD or raw whole-disk image matching a supported <a href="#import-donor">donor profile</a>. Donors also include the independently distributed <strong>SuperIRIX Indy 6.5.22m</strong>.</li>
               </ul>
               <p>Download the ISO and its checksum file into the same directory, then verify the image before attaching it.</p>
               <p class="command-context">On a Linux workstation, from the download directory:</p>
-              <pre tabindex="0"><code class="language-sh">sha256sum -c xiribsd-11.99.11-05-2026-12-16.iso.sha256</code></pre>
+              <pre tabindex="0"><code class="language-sh">sha256sum -c xiribsd-11.99.11-08-2026-12-17.iso.sha256</code></pre>
               <p>Proceed when the check reports <strong>OK</strong>. Prismatic is built on the IRIS emulator core. Choose either <a href="#prismatic-setup">Prismatic’s settings menus</a> or <a href="#iris-install">vanilla IRIS’s standalone window and TOML configuration</a>, then follow the same guest installation and donor-import steps.</p>
-              <p>The same native installer includes all five desktop profiles below. Each installed system uses one donor release; keep separate system disks for 6.5.22f, 6.5.22m, and 6.5.30f.</p>
+              <p>Choose one import source per system disk. Keep separate disks for different releases or source methods. The same native installer includes the two CD profiles and all five donor profiles below.</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="Qualified donor profiles and Indy targets">
                 <table class="guide-table">
                   <thead><tr><th scope="col">Donor installation</th><th scope="col">IRIX release</th><th scope="col">XiriBSD target</th></tr></thead>
@@ -101,7 +103,7 @@
                   <tbody>
                     <tr><th scope="row">General</th><td>Indy; R4400 or R5000; 256 MiB RAM; default 24-bit Newport graphics; <strong>Graphics</strong> console; <strong>PROM boot: Keep existing</strong>.</td></tr>
                     <tr><th scope="row">Media: SCSI ID 1</th><td>Choose <strong>New disk…</strong>, select <strong>Raw</strong>, enter <strong>6144 MiB</strong>, and choose a new filename such as <code>xiribsd-indy.raw</code>. Select <strong>Create disk and attach to draft</strong>.</td></tr>
-                    <tr><th scope="row">Media: SCSI ID 6</th><td>Attach <code>xiribsd-11.99.11-05-2026-12-16.iso</code> as the <strong>CD-ROM</strong>.</td></tr>
+                    <tr><th scope="row">Media: SCSI ID 6</th><td>Attach <code>xiribsd-11.99.11-08-2026-12-17.iso</code> as the <strong>CD-ROM</strong>.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -148,7 +150,7 @@ overlay = false
 [[devices]]
 type = "cdrom"
 at = "scsi0/t6"
-path = "/absolute/path/to/xiribsd-11.99.11-05-2026-12-16.iso"</code></pre>
+path = "/absolute/path/to/xiribsd-11.99.11-08-2026-12-17.iso"</code></pre>
               <p>The default build includes the Indy PROM. The disk receives writes directly because <code>overlay = false</code>. Keep deferred SCSI interrupts enabled for NetBSD. Relative paths resolve from the directory where you launch IRIS, so always run this machine from <code>xiribsd-indy</code>.</p>
               <p class="command-context">On your workstation, from the new Indy directory:</p>
               <pre tabindex="0"><code class="language-sh">/absolute/path/to/iris/target/release/iris --validate --config iris.toml
@@ -171,12 +173,12 @@ path = "/absolute/path/to/xiribsd-11.99.11-05-2026-12-16.iso"</code></pre>
               <ol>
                 <li>Choose <strong>Install NetBSD to hard disk</strong>. Confirm that <code>sd0</code> is your new <strong>6 GiB</strong> disk before formatting it. The default partition sizes worked for the accelerated desktop. For repeated OpenGL tests with the standard renderer, allow extra swap space; the project tested an additional 256 MiB. See the <a href="#newport-renderer">renderer notes</a>.</li>
                 <li>Choose <strong>Full installation</strong> and <strong>CD-ROM / DVD</strong>. If prompted for the set directory, enter <code>sgimips/binary/sets</code>. Wait for all <strong>15 sets</strong> to unpack.</li>
-                <li>Set the root password. In the configuration menu, set <strong>Enable xdm (X Display Manager)</strong> to <strong>YES</strong> and create your regular login account.</li>
+                <li>Set the root password. In the configuration menu, set <strong>Enable xdm (X Display Manager)</strong> to <strong>YES</strong> and create your regular login account. Choose <strong>Yes</strong> for <code>wheel</code> membership if you want to use <code>su -</code> or Software Manager with the root password. Revision 08 also grants desktop shutdown when you select that user in <code>xiriprep</code>; see the <a href="#accounts-and-storage">account options</a>.</li>
                 <li>Select <strong>Finished configuring</strong>, then <strong>Exit Install System</strong>. At the installer’s <code>#</code> prompt, enter <code>halt</code> and wait for the disk to unmount.</li>
               </ol>
               <h3>Boot the installed system</h3>
-              <p><strong>Prismatic:</strong> in <strong>F9 / Media</strong>, disconnect the CD at ID 6 and leave the disk at ID 1. Select <strong>F9 / General / PROM boot / NetBSD</strong>, save, and start the Indy. Choose <strong>Start System</strong> if the PROM menu appears.</p>
-              <p><strong>Standalone IRIS:</strong> once <code>halt</code> has returned to the PROM, eject the CD with <code>scsi eject 6</code> in the host monitor. In the guest display, choose <strong>5 — Enter Command Monitor</strong> and set the NetBSD boot variables below. Keep the same <code>nvram.bin</code> for future boots; it stores this machine’s PROM settings.</p>
+              <p><strong>Prismatic:</strong> leave the disk at ID 1. For an original-CD import, replace the installer at <strong>F9 / Media / SCSI ID 6</strong> with <strong>IRIX 6.5 Foundation 1</strong>, keep the CD drive configured, and enable <strong>General → Tinker</strong> for live disc changes. For a donor import, attach its data CD or the disk holding the donor file. Select <strong>F9 / General / PROM boot / NetBSD</strong>, save, and start the Indy. Choose <strong>Start System</strong> if the PROM menu appears.</p>
+              <p><strong>Standalone IRIS:</strong> once <code>halt</code> has returned to the PROM, use the <a href="#iris-media">CD picker</a> to replace the installer with Foundation 1 for an original-CD import. Otherwise eject the installer with <code>scsi eject 6</code> in the host monitor. Keep the CD drive configured. In the guest display, choose <strong>5 — Enter Command Monitor</strong> and set the NetBSD boot variables below. Keep the same <code>nvram.bin</code> for future boots; it stores this machine’s PROM settings.</p>
               <p class="command-context">At the Indy PROM’s <code>&gt;&gt;</code> prompt (also usable for a manual Prismatic disk boot):</p>
               <pre tabindex="0"><code class="language-text">setenv OSLoader boot
 setenv OSLoadFilename netbsd.boot
@@ -184,12 +186,12 @@ setenv OSLoadOptions auto
 boot</code></pre>
               <p>The installed kernel draws the SGI-style frame around the boot messages before xdm starts, even without an IRIX donor. The first boot builds the font cache. Log in at xdm with the account you created; you should reach a <strong>1280×1024 ctwm desktop</strong> with a terminal.</p>
               <p>The standalone Indy starts with hostname <code>xiriindy</code>. During desktop preparation, <code>xiriprep</code> makes that name resolve locally so SGI File Manager can move files between the home folder and the Dumpster. For an older installation with an empty hostname, follow the <a href="https://github.com/salvogendut/xiri/blob/4c8f60370da94ad7fccc506395a2c135c4cdd05b/docs/IRIX-FILEMANAGER.md#host-configuration">hostname setup instructions</a> before starting 4Dwm.</p>
-              <p>This installer includes <code>xiriprep</code>. Continue to <a href="#import-donor">donor import</a> to select the IRIX desktop for your account.</p>
+              <p>This installer includes both <code>xiriprep</code> readers. From a root shell, continue with <a href="#original-cds">original IRIX CDs</a> or an <a href="#import-donor">installed donor image</a> to select the IRIX desktop for your account. A <code>wheel</code> member can run <code>su -</code> in the ctwm terminal.</p>
             </section>
 
             <section class="guide-section" id="newport-renderer" aria-labelledby="renderer-title">
               <h2 id="renderer-title">Choose the Newport renderer</h2>
-              <p>Revision 05 starts xdm with experimental Newport 3D acceleration enabled. The fast path applies to eligible indirect GLX draws on emulated 24-bit Newport; Mesa handles geometry, depth, and other drawing. Accelerated display buffers use RGB444 color, while X11 readback retains RGB888. These tests do not establish support for physical Indys, 8-bit Newport, or other graphics boards.</p>
+              <p>Revision 08 retains revision 05’s experimental Newport 3D acceleration in xdm. The fast path applies to eligible indirect GLX draws on emulated 24-bit Newport; Mesa handles geometry, depth, and other drawing. Accelerated display buffers use RGB444 color, while X11 readback retains RGB888. These tests do not establish support for physical Indys, 8-bit Newport, or other graphics boards.</p>
               <p class="command-context">Inside the installed XiriBSD guest, check the selected renderer:</p>
               <pre tabindex="0"><code class="language-sh">/usr/local/sbin/xiri-newport status</code></pre>
               <p>The initial setting is <code>accelerated</code>. If rendering causes trouble, log out first. From a text or serial console as root, stop xdm before switching to <code>standard</code>. Stopping xdm ends any active desktop session.</p>
@@ -204,21 +206,51 @@ boot</code></pre>
 
             <section class="guide-section" id="existing-indy" aria-labelledby="existing-title">
               <h2 id="existing-title">Use an existing Indy</h2>
-              <p>If your disk was installed from an earlier native or xiriprep ISO, update the tools and profiles without reinstalling. Boot that disk at SCSI ID 1. Attach <code>.work/images/xiriprep-indy-operator-tools.iso</code> through Prismatic’s <strong>F9 / Media / SCSI ID 6 / CD-ROM</strong> or <a href="#iris-media">IRIS’s CD picker</a>. Keep the previous tools CD and back up any customized installed tools before updating.</p>
+              <p>For a revision 07 desktop, keep a snapshot of the stopped disk and build the current tools CD from the revision 08 installer. Keep your previous tools and any local customizations for recovery.</p>
+              <p class="command-context">On your workstation, from the Xiri checkout:</p>
+              <pre tabindex="0"><code class="language-sh">python3 scripts/package-xiriprep-tools.py \
+  .work/images/xiribsd-11.99.11-08-2026-12-17.iso \
+  .work/images/xiriprep-indy-rev08-tools.iso</code></pre>
+              <p>Attach the tools CD at SCSI ID 6 and boot your existing disk at ID 1. If the desktop mounted it at <code>/CDROM</code>, run <code>(cd / &amp;&amp; tar -xzpf /CDROM/xiriprep.tgz)</code> as root and unmount it. Otherwise use the manual commands below.</p>
               <p class="command-context">In a root shell inside the XiriBSD guest:</p>
               <pre tabindex="0"><code class="language-sh">mkdir -p /cdrom
 mount -r -t cd9660 /dev/cd0a /cdrom
 (cd / &amp;&amp; tar -xzpf /cdrom/xiriprep.tgz)
 umount /cdrom</code></pre>
-              <p>Eject the tools CD, then attach your donor media. The current <code>xiribsd-11.99.11-05-2026-12-16.iso</code> retains revision 04’s desktop importer and profiles, with the recorder supplement for the 6.5.22f Indy donor and its own desktop and audio plan for the O2-derived 6.5.30f donor. See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md">revision 05 contents and qualification results</a>. Updating preparation tools alone leaves the kernel, compatibility module, and graphics stack unchanged; it does not enable revision 05’s Newport acceleration.</p>
-              <h3>Revert the tools update</h3>
+              <p>Eject the tools CD, then <a href="#install-software">add Software Manager with matching CDs</a>. Selecting an account again with the original import command reuses the shared desktop and applies the current <a href="#accounts-and-storage">account rules</a>. Updating tools alone leaves group memberships and SGI history unchanged. See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/results/2026-12-17-indy-installer-08.md#updating-the-tools-on-revision-07">revision 07 upgrade checks</a>.</p>
+              <p>Tools updates leave the kernel, compatibility module, and graphics stack in place. Earlier kernels need EFS optical-drive support for original CDs. Follow the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/XIRIPREP.md#earlier-donor-installations">instructions for earlier donor installations</a> for the appropriate update path.</p>
+              <h3>Older donor-only tools: rollback</h3>
               <p>To return to the previous donor-profiles tools, reinstall <code>xiriprep-indy-donor-profiles-tools.iso</code> using the same commands. Account group memberships are stored separately in NetBSD’s <code>/etc/group</code>.</p>
               <p>If you previously used <code>xiriprep-indy-desktop-tools.iso</code>, reattach that CD and repeat the mount and extraction above. Restore customized tools from your backup. Follow the <a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRIPREP.md#revert-the-tools-update">rollback instructions and hash checks</a> to remove the three added profiles only when they still match their shipped contents.</p>
               <p>This tools update and rollback preserved the existing 4Dwm account and preferences on both original reference releases. Kernel, module, and desktop runtime upgrades have separate recovery procedures.</p>
             </section>
 
+            <section class="guide-section" id="original-cds" aria-labelledby="cds-title">
+              <h2 id="cds-title">Import from original IRIX CDs</h2>
+              <p>Start with a fresh XiriBSD installation and one unmounted CD-ROM drive at SCSI ID 6. Use an R4400 Indy with 6.5.22f or an R5000 Indy with 6.5.30f. This route needs your original installation CDs, with the exact editions below. It does not need a previously installed IRIX donor or an extra tools CD.</p>
+              <p>Attach Foundation 1 before booting from the installed disk. Run these commands as root, replacing <code>xiritest</code> with your intended login. Use <code>6.5.30f</code> in both commands for that release. The preview lists the CDs and account changes; the second command performs the import.</p>
+              <pre tabindex="0"><code class="language-sh">/usr/local/sbin/xiriprep --check --cds 6.5.22f --user xiritest
+/usr/local/sbin/xiriprep --cds 6.5.22f --user xiritest</code></pre>
+              <p>At each prompt, insert the requested disc and press <kbd>Return</kbd>. Wait for the next prompt before changing media. A wrong disc prompts again; type <code>q</code> to cancel. The reader mounts <code>/dev/cd0h</code> read-only, verifies the selected records, and unmounts it. Leave the last disc in place until the command finishes.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Original IRIX CD import order">
+                <table class="guide-table">
+                  <thead><tr><th scope="col">Order</th><th scope="col">IRIX 6.5.22f</th><th scope="col">IRIX 6.5.30f</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">1</th><td>IRIX 6.5 Foundation 1</td><td>IRIX 6.5 Foundation 1</td></tr>
+                    <tr><th scope="row">2</th><td>IRIX 6.5.22 Applications, November 2003</td><td>IRIX 6.5 Applications, August 2006</td></tr>
+                    <tr><th scope="row">3</th><td>IRIX 6.5.22 Overlay 1 of 3</td><td>IRIX 6.5.30 Installation Tools and Overlays, 1 of 3</td></tr>
+                    <tr><th scope="row">4</th><td>IRIX 6.5.22 Overlay 2 of 3</td><td>IRIX 6.5.30 Overlays, 2 of 3</td></tr>
+                    <tr><th scope="row">5</th><td>Complete after four discs</td><td>IRIX 6.5.30 Overlays, 3 of 3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Prismatic live disc changes:</strong> enable <strong>General → Tinker</strong>, then open <strong>F9 → Extensions → Storage</strong>. Set <strong>Storage action target</strong> to the drive at ID 6 and use <strong>Storage actions… → Insert CD → Apply now</strong>. If you queued the discs, use <strong>Next CD</strong>. Changing <strong>F9 → Media</strong> during the import can restart the guest.</p>
+              <p><strong>Standalone IRIS:</strong> use the <a href="#iris-media">CD picker</a> for a single-disc drive. With discs queued in order, enter <code>scsi eject 6</code> once per subsequent prompt in the host monitor, confirm the next disc’s name, and press Return in the guest. See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/lab/irix-cds/README.md#try-it-on-an-indy">source guide for tray controls and media details</a>.</p>
+              <p>Revision 08 prepares 4Dwm and SGI Software Manager from these discs. Review the <a href="#accounts-and-storage">account defaults</a>, then <a href="#first-login">reboot before the first IRIX login</a>. Later users can reuse this desktop with the same <code>--cds</code> release and a different <code>--user</code>, with the media detached.</p>
+            </section>
+
             <section class="guide-section" id="import-donor" aria-labelledby="donor-title">
-              <h2 id="donor-title">Import your IRIX desktop</h2>
+              <h2 id="donor-title">Import from a donor disk</h2>
               <p>Run <code>/usr/local/sbin/xiriprep</code> <strong>as root inside XiriBSD</strong>. Supply the path to an image <strong>file</strong> on a mounted filesystem. In the examples, replace <code>xiritest</code> with the ordinary NetBSD login you want to prepare.</p>
               <div class="guide-notice">
                 <p><strong>Use a complete donor export.</strong> If the IRIX installation lives in an emulator overlay, stop the emulator and export the merged disk first. A large raw base file can still contain an empty SGI volume header. See the <a href="https://github.com/salvogendut/xiri/blob/main/profiles/README.md">donor export and profile guide</a>.</p>
@@ -268,29 +300,48 @@ mount -r -t ffs /dev/sd1c /mnt/donors
 
             <section class="guide-section" id="first-login" aria-labelledby="login-title">
               <h2 id="login-title">Reboot and log in</h2>
-              <p>The first import installs the shared desktop and fonts and prepares the native services. Remove the donor media and reboot before the selected account’s first 4Dwm login.</p>
+              <p>The first import prepares desktop services for the next boot. <strong>Reboot before the selected account’s first 4Dwm login.</strong> Logging out or restarting xdm is not enough. Shut down, wait for power-off, detach the import media, and boot from the installed disk.</p>
               <p class="command-context">In the guest root shell:</p>
-              <pre tabindex="0"><code class="language-sh">shutdown -r now</code></pre>
+              <pre tabindex="0"><code class="language-sh">shutdown -p now</code></pre>
+              <p>If the media are already detached, use <code>shutdown -r now</code> instead. An early login displays <strong>IRIX desktop unavailable</strong>; dismiss the message and reboot. You do not need to import the desktop again.</p>
               <p>Boot from the installed system disk and log in at xdm with the selected account’s usual credentials. The tested Indy installations with 6.5.22f, 6.5.22m, and 6.5.30f donors reach <strong>4Dwm at 1280×1024</strong> with Toolchest, Icon Catalog, winterm, and xclock.</p>
               <p>To check the Screen Saver, open its control panel, select <strong>Qix</strong>, and click <strong>Demo</strong>. Press <kbd>Space</kbd> to return. A user who kept the default XiriBSD session still gets ctwm.</p>
-              <p>See the <a href="https://github.com/salvogendut/xiri/blob/main/docs/results/2026-11-27-xiriprep-desktop.md">original reference-donor results</a> and the <a href="https://github.com/salvogendut/xiri/blob/main/docs/results/2026-11-27-owner-donors.md">additional donor results and screenshots</a>. The new checks cover persistent Qix settings and a separate native ctwm login. Optional xmahjongg installation and removal were also tested with the Indigo2 6.5.22f and Octane 6.5.30f donors; the SuperIRIX 6.5.22m test covers the desktop.</p>
+              <p>On the reference 6.5.22f and 6.5.30f installations, open <strong>Icon Catalog → DesktopTools → clock</strong> to check the smaller, ticking SGI Clock. Its Iris font resources now come from the CDs or matching donor. The session’s separate xclock does not test those fonts. An independent donor missing the optional fonts can still provide the desktop.</p>
+              <p>See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/results/2026-12-17-indy-installer-08.md">revision 08 checks</a> for CD and donor imports, Software Manager, desktop shutdown, and the separate native ctwm login. The independent SuperIRIX 6.5.22m CHD was imported from an FFS carrier.</p>
+            </section>
+
+            <section class="guide-section" id="install-software" aria-labelledby="software-title">
+              <h2 id="software-title">Install software from 4Dwm</h2>
+              <p>A fresh revision 08 <code>--cds</code> import already prepares SGI Software Manager. After the required reboot, follow the desktop steps below.</p>
+              <p>For an installed 6.5.22f or 6.5.30f donor desktop, or an earlier desktop with <a href="#existing-indy">revision 08 tools</a>, run the following as root with one CD drive available. The preview lists the discs; the second command reads Foundation 1 and the matching first and second overlays. Omit <code>--user</code>: this operation preserves the desktop, accounts, and existing receipt.</p>
+              <pre tabindex="0"><code class="language-sh">/usr/local/sbin/xiriprep --check --software-cds
+/usr/local/sbin/xiriprep --software-cds</code></pre>
+              <p>There is no matching Software Manager CD profile for the SuperIRIX 6.5.22m donor. Keep that installation on its own system disk.</p>
+              <ol>
+                <li>Insert your IRIX or Freeware CD with a <code>dist</code> directory and wait for <code>/CDROM</code>. Use trusted media: installation hooks run as root.</li>
+                <li>Choose <strong>Toolchest → System → Software Manager</strong>. A <code>wheel</code> user enters the <strong>root password once</strong> in the authorization terminal. Other users need a <code>wheel</code> administrator to authenticate first.</li>
+                <li>Select the drive if prompted. Press Return at <strong>Product</strong> to browse, or try <code>fw_xmahjongg</code> from SGI Freeware May 2004 CD 4, followed by <code>install</code>. Review the selection and click <strong>Start</strong>. Close Software Manager when it finishes.</li>
+                <li>If the new <strong>Freeware</strong> page is missing, close Icon Catalog with <strong>Page → Exit</strong> and reopen it through <strong>Toolchest → Find → Icon Catalog</strong>. Select <strong>Freeware</strong> and double-click <strong>xmahjongg</strong>; the game runs as the desktop user.</li>
+              </ol>
+              <p>The initial package history records verified prerequisites, rather than a donor’s entire installation. See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/XIRIPREP.md#install-software-from-4dwm">Software Manager instructions</a> for repeat runs, dependencies, and limits.</p>
             </section>
 
             <section class="guide-section" id="accounts-and-storage" aria-labelledby="accounts-title">
               <h2 id="accounts-title">Accounts and storage</h2>
               <ul>
                 <li><strong>Existing account:</strong> its native home and password are preserved. A previous <code>~/.xsession</code> is saved as <code>~/.xsession.before-xiriprep</code>; repeating the command preserves that backup. Restore it to return to the previous session. Other logins keep their current desktops.</li>
-                <li><strong>Missing account:</strong> after identifying the donor, xiriprep offers to create the user. The default is <strong>No</strong>. If you choose <strong>Yes</strong>, it verifies the shared desktop, creates the user with home <code>/usr/people/&lt;login&gt;</code>, adds them to NetBSD’s <code>operator</code> group, and prompts for a password. This permits desktop shutdown and reading raw disk devices. Create the account beforehand for non-interactive use.</li>
-                <li><strong>Desktop shutdown:</strong> existing users keep their permissions by default. Add <code>--allow-shutdown</code> when preparing an existing account to grant operator membership. See the <a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRIPREP.md#allow-desktop-shutdown-for-an-existing-account">shutdown instructions</a>.</li>
-                <li><strong>Another user:</strong> repeat xiriprep with the intended login. A matching shared installation is reused.</li>
-                <li><strong>Another IRIX release:</strong> use a separate system disk. Keep 6.5.22f, 6.5.22m, and 6.5.30f separate. The tools reject a donor release that conflicts with an existing desktop receipt.</li>
+                <li><strong>Missing account:</strong> xiriprep offers to create the user, with <strong>No</strong> as the default. If you confirm, it verifies the shared desktop, creates a home at <code>/usr/people/&lt;login&gt;</code>, adds <code>wheel</code> and <code>operator</code>, and prompts for a password. Use <code>--no-wheel</code> or <code>--no-shutdown</code> to skip the corresponding group, or both for neither privilege. Create the account beforehand for non-interactive use.</li>
+                <li><strong>Existing account permissions:</strong> revision 08 adds the selected <code>wheel</code> user to <code>operator</code> unless you pass <code>--no-shutdown</code>. Other existing users keep their groups; <code>--allow-shutdown</code> adds operator access explicitly. These rules apply to both import methods. The options never remove an existing group, and <code>--no-wheel</code> only affects account creation.</li>
+                <li><strong>Another user:</strong> repeat xiriprep with the same source method and release and the intended login. A matching shared installation is reused.</li>
+                <li><strong>Another IRIX release or source method:</strong> use a separate system disk. Keep 6.5.22f, 6.5.22m, and 6.5.30f separate. The tools reject a source that conflicts with an existing desktop receipt.</li>
               </ul>
-              <p>The reader identifies the release and desktop profile from the combined fingerprints of the donor’s shell, 4Dwm, and Toolchest. The shell and 4Dwm alone are identical on the tested 6.5.22f and 6.5.22m disks. It then verifies the required executables, libraries, fonts, resources, and catalog links in private staging directories before publishing the desktop. Allow the following free space:</p>
-              <div class="table-scroll" tabindex="0" role="region" aria-label="Free space for donor import">
+              <p><code>wheel</code> permits Software Manager and a full <code>su -</code> root shell with the root password. <code>operator</code> permits desktop shutdown and raw disk reads. New groups take effect at the next login; the first import still needs a reboot. To keep an existing wheel user out of operator, pass <code>--no-shutdown</code> every time you select them. See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/XIRIPREP.md#allow-desktop-shutdown-for-an-existing-account">account and shutdown instructions</a>.</p>
+              <p>The donor reader identifies the release from the combined fingerprints of the donor’s shell, 4Dwm, and Toolchest. The CD reader uses the selected edition’s profile. Both verify the required files in private staging directories before publishing the desktop. Allow the following free space:</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Free space for IRIX desktop import">
                 <table class="guide-table">
                   <thead><tr><th scope="col">Filesystem containing</th><th scope="col">Free space</th></tr></thead>
                   <tbody>
-                    <tr><th scope="row"><code>/var/db</code></th><td>192 MiB</td></tr>
+                    <tr><th scope="row"><code>/var/db</code></th><td>208 MiB for CDs; 192 MiB for a donor</td></tr>
                     <tr><th scope="row"><code>/emul</code></th><td>184 MiB</td></tr>
                     <tr><th scope="row"><code>/usr/local/share/xiri</code></th><td>8 MiB</td></tr>
                   </tbody>
@@ -303,33 +354,33 @@ mount -r -t ffs /dev/sd1c /mnt/donors
             <section class="guide-section" id="build-media" aria-labelledby="build-title">
               <h2 id="build-title">Build the media</h2>
               <p>Developers can build the native ISO from the Xiri checkout on a Linux workstation. The documented requirements include Python 3.11+, Git 2.38+, CMake 3.19+, <code>genisoimage</code>, <code>isoinfo</code>, C and C++ compilers, the NetBSD cross-build prerequisites, and access to the pinned libchdr, FAM, and pkgsrc sources.</p>
-              <h3>Recreate revision 05 from the tested native binaries</h3>
-              <p>Use NetBSD-xiri at <code>060462d9d8ff211afb1facf8ff6e25fbb09ce850</code> and an existing NetBSD tools directory. Keep the revision 04 ISO, EFS and Xorg update CDs, and native Newport archive at the paths listed in the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/lab/native-iso/compose-rev05.py">revision 05 composition script</a>. It verifies the input hashes and assembles the ISO, SHA-256 file, and source record without an IRIX donor. Choose an empty output directory.</p>
+              <h3>Recreate revision 08 offline</h3>
+              <p>Use NetBSD-xiri for the release number, the verified <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md">revision 05 ISO</a> in <code>.work/images</code>, and the NetBSD mipseb tools directory. The <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/lab/native-iso/compose-rev08.py">revision 08 composition script</a> verifies the base ISO, builds both native readers from its headers and sources, and updates the desktop and Software Manager scripts. It requires no IRIX disc or donor. Choose an empty output directory.</p>
               <p class="command-context">On the workstation, from the Xiri revision containing that recipe:</p>
-              <pre tabindex="0"><code class="language-sh">lab/native-iso/compose-rev05.py --tools .work/netbsd-irix-build/tools \
-  --src ../NetBSD-xiri --inputs .work --output-dir .work/revision05-rebuild</code></pre>
-              <p>Archive the adjacent <code>.iso.sources.json</code> with the ISO. See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md#native-inputs-and-readback">recorded native inputs and verification results</a>.</p>
+              <pre tabindex="0"><code class="language-sh">lab/native-iso/compose-rev08.py --tools .work/netbsd-irix-build/tools \
+  --src ../NetBSD-xiri --output-dir .work/replay-08</code></pre>
+              <p>Archive the generated <code>.iso.sha256</code> and <code>.iso.sources.json</code> with the ISO. The source record identifies the new importer build and the inherited revision 05 graphics and kernel. See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/results/2026-12-17-indy-installer-08.md#offline-build-and-payload-checks">offline build and payload checks</a>.</p>
               <h3>Build a new baseline from source</h3>
-              <p>This command builds the standard NetBSD and Xiri components. Changing <code>--xiri-version</code> to <code>05</code> alone does not apply the revision 05 graphics bundle.</p>
+              <p>This command builds the standard NetBSD and Xiri components, including both readers. The separate composition recipe supplies the qualified accelerated graphics bundle; changing the revision number alone does not apply it.</p>
               <p class="command-context">On the workstation, from the Xiri checkout:</p>
-              <pre tabindex="0"><code class="language-sh">scripts/build-xiribsd-iso.py --work .work/native-indy --xiri-version 04</code></pre>
+              <pre tabindex="0"><code class="language-sh">scripts/build-xiribsd-iso.py --work .work/native-indy --xiri-version 08 --output-dir .work/baseline</code></pre>
               <p>The baseline builder names the ISO from the prepared NetBSD version, XiriBSD revision, and workstation’s local build date. Use <code>--output-dir</code> to choose another destination.</p>
               <p>The builder records its source revisions and recipe hashes in <code>.work/native-indy/sources.json</code> and reuses that lock on retry. Archive it alongside the ISO. To reproduce the <strong>earlier November 27 donor-profiles installer</strong>, use <a href="https://github.com/salvogendut/xiri/blob/main/lab/native-iso/indy-owner-donors-20261127.json">the five-profile installer lock</a> with the Xiri recipe revision recorded in its <code>xiri</code> field, passing the lock file with <code>--lock</code>. That historical builder takes an explicit <code>--output /path/to/image.iso</code>. The earlier <code>indy-xiriprep-20261127.json</code> lock reproduces the two-profile installer.</p>
-              <p>See the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/XIRI-INSTALLATION.md#build-the-native-indy-iso">full build instructions</a> for source preparation, toolchain reuse, and Toolbox options.</p>
+              <p>See the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/XIRI-INSTALLATION.md#build-the-native-indy-iso">full build instructions</a> for source preparation, toolchain reuse, and Toolbox options.</p>
               <h3>Rebuild the tools CD</h3>
               <p class="command-context">On the workstation, from the Xiri checkout:</p>
               <pre tabindex="0"><code class="language-sh">python3 scripts/package-xiriprep-tools.py installer.iso tools.iso</code></pre>
-              <p>Use a current installer for <code>installer.iso</code> and a new output path for <code>tools.iso</code>. The installer and tools CD contain native components and release inventories. The original IRIX desktop comes from the owner’s donor. The installed reader’s source archive is <code>/usr/local/share/xiri/xiriprep-source.tgz</code>.</p>
+              <p>Use a current installer for <code>installer.iso</code> and a new output path for <code>tools.iso</code>. The installer and tools CD contain native components and release inventories. The original IRIX desktop comes from the owner’s donor or original CDs. The native readers’ source archive is <code>/usr/local/share/xiri/xiriprep-source.tgz</code>.</p>
             </section>
 
             <section class="guide-section" id="source-docs" aria-labelledby="sources-title">
               <h2 id="sources-title">Source documentation</h2>
-              <p>This howto adapts the Xiri installation documentation and IRIS user guides reviewed on 27 November 2026, with account instructions refreshed on November 28 and standalone Indy defaults on December 5. Download references, graphics selection, memory guidance, and build instructions were updated for revision 05 on December 16 using the <a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/results/2026-12-16-indy-installer.md">recorded release documentation</a>. Follow the source guides for subsequent changes and additional detail:</p>
+              <p>This howto adapts the Xiri and IRIS guides, with revision 05 graphics guidance retained and media references, original-CD import, Software Manager, first-login behavior, account rules, and build commands refreshed on 17 December 2026 from the <a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/results/2026-12-17-indy-installer-08.md">revision 08 release documentation</a>. Consult the source guides for additional detail:</p>
               <ul>
-                <li><a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/INSTALL-INDY-PRISMATIC.md">Install XiriBSD revision 05 on an Indy in Prismatic</a></li>
-                <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/XIRIPREP.md">Prepare an IRIX desktop account with xiriprep</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/INSTALL-INDY-PRISMATIC.md">Install XiriBSD revision 08 on an Indy in Prismatic</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/XIRIPREP.md">Prepare an IRIX desktop account with xiriprep</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/results/2026-11-27-owner-donors.md">Independent donor qualification and tools update results</a></li>
-                <li><a href="https://github.com/salvogendut/xiri/blob/6802b285b0360c3b9566e4ff387386b4616337a7/docs/XIRI-INSTALLATION.md">Reproducible Xiri installation and native ISO builds for revision 05</a></li>
+                <li><a href="https://github.com/salvogendut/xiri/blob/7c49015b982005a261248d2c85998c46f6db9013/docs/XIRI-INSTALLATION.md">Reproducible Xiri installation and native ISO builds for revision 08</a></li>
                 <li><a href="https://github.com/salvogendut/xiri/blob/main/docs/NATIVE-PACKAGE.md#switching-between-the-stock-and-xiri-kernels">Stock-kernel recovery and rollback</a></li>
                 <li><a href="https://github.com/salvogendut/iris/blob/xiri/HELP.md">Standalone IRIS configuration, keyboard controls, and validation</a></li>
                 <li><a href="https://github.com/salvogendut/iris/blob/xiri/FEATURES.md">IRIS build features and configuration reference</a></li>

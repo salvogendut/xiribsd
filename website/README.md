@@ -3,18 +3,18 @@
 Static scaffolding for `https://xiribsd.org`, hosted by Apache on
 `kimcarsons`. Serve only `public/`; it needs no build tools, JavaScript,
 database or third-party assets. The Downloads section links to the development
-ISO and its SHA-256 checksum file on Google Drive, supplied by the owner on 2026-12-16:
+ISO and its SHA-256 checksum file on Google Drive, supplied by the owner on 2026-12-17:
 
-- [xiribsd-11.99.11-05-2026-12-16.iso](https://drive.google.com/file/d/1FQbEFeRMtfGlc6DmJgWo92TJyxnf7BtI/view?usp=drive_link)
-- [xiribsd-11.99.11-05-2026-12-16.iso.sha256](https://drive.google.com/file/d/1fH8OVG3u5ItELWdJWU4pcs4OkWJLw2Ko/view?usp=drive_link)
+- [xiribsd-11.99.11-08-2026-12-17.iso](https://drive.google.com/file/d/1vTj2p3dO9X3OdHpjpTs49D5gYw6aU4hn/view?usp=drive_link)
+- [xiribsd-11.99.11-08-2026-12-17.iso.sha256](https://drive.google.com/file/d/1XHwGdqwy7SAs9kNeoEziDsklH-GRnIJK/view?usp=drive_link)
 
 Release images are distributed externally and are not stored on `kimcarsons`.
 
 The homepage and installation guide carry the owner's IRIX disclaimer: the
 project does not share, distribute or host proprietary IRIX code or any other
 part of IRIX. Its work provides an IRIX compatibility layer for NetBSD; users
-supply their own installed donor image for original executables, libraries,
-fonts and artwork. Downloads links to the full disclaimer.
+supply their own installed donor image or original SGI installation CDs for
+original executables, libraries, fonts and artwork. Downloads links to the full disclaimer.
 
 The project description and platform summary come from Xiri's
 [README](https://github.com/salvogendut/xiri/blob/5ed2e28fab91b6232de561e0cad8e101ddf5eeba/README.md)
@@ -40,9 +40,10 @@ links each image to its full-size original.
 by `xiriprep` on the target. The homepage links it from the navigation,
 project description and footer. It covers a fresh Indy in Prismatic or standalone IRIS, the
 tools CD and rollback for an earlier native or xiriprep install, all five donor
-profiles, CHD and raw donor imports, the FFS carrier for the 5.3 GiB SuperIRIX
-CHD, account and session behavior, storage requirements and workstation build
-commands. Native installation needs no donor; original IRIX executables,
+profiles, CHD and raw donor imports, original-CD imports for 6.5.22f and
+6.5.30f, the FFS carrier for the 5.3 GiB SuperIRIX CHD, Software Manager,
+account and session behavior, storage requirements and workstation build
+commands. Native installation needs no IRIX media; original IRIX executables,
 libraries, fonts and desktop artwork are imported afterward.
 
 Adapted on 2026-11-27 from the current `../xiri` working tree:
@@ -86,17 +87,30 @@ Revision 05 download references and the homepage summary were refreshed on
 on `topic/indy-iso-rev05`, using `README.md`,
 `docs/results/2026-12-16-indy-installer.md`,
 `docs/INSTALL-INDY-PRISMATIC.md`, and `docs/XIRI-INSTALLATION.md`.
-The release links pin that documentation revision. The summary covers
+That release summary pinned the documentation revision and covered
 experimental 3D acceleration on emulated 24-bit Newport, Open Inventor/Maze
 checks with separately supplied SGI software, and reading original EFS
-Applications CDs. It identifies the three tested donors and the RGB444
+Applications CDs. It identified the three tested donors and the RGB444
 display precision without claiming physical-hardware support.
 
-The installation guide now includes the persistent renderer selector,
-stopping xdm before changing modes, the standard renderer's swap-space
-limits, and the tested revision 05 composition recipe. It distinguishes
-that recipe from a new baseline source build and makes clear that updating
-the importer alone does not update the graphics stack.
+That update added the persistent renderer selector, stopping xdm before
+changing modes, and the standard renderer's swap-space limits. These remain
+documented. Updating the importer alone does not update the graphics stack.
+
+Revision 08 download links, the changelog and installation guidance were
+refreshed on 2026-12-17 from Xiri main at
+[`7c49015`](https://github.com/salvogendut/xiri/commit/7c49015b982005a261248d2c85998c46f6db9013),
+using `README.md`, `docs/results/2026-12-17-indy-installer-08.md`,
+`docs/INSTALL-INDY-PRISMATIC.md`, `docs/XIRIPREP.md`,
+`docs/XIRI-INSTALLATION.md`, and `lab/irix-cds/README.md`.
+The new source links pin that commit. The homepage summarizes the cumulative
+changes since revision 05: original-CD import, SGI Software Manager,
+account permission defaults, SGI Clock fonts and the required first reboot.
+The guide includes disc order and live tray changes, the revision 07 tools
+upgrade, `--software-cds` for supported donor desktops, and the revision 08
+offline composition recipe. It distinguishes that recipe from a baseline
+source build. CD imports and Software Manager cover 6.5.22f and 6.5.30f;
+the independent 6.5.22m donor remains a separate desktop-only check.
 
 The standalone IRIS route was added from `../iris` at commit
 [`727f877`](https://github.com/salvogendut/iris/commit/727f877098ebf4002689c466668992f1c1092100),
