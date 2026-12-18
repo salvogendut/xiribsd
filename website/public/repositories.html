@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#24594f">
+    <meta name="description" content="Explore the GitHub repositories behind XiriBSD: Xiri, NetBSD-xiri, IRIS, Prismatic, and the XiriBSD website and distribution plans.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Development repositories — XiriBSD">
+    <meta property="og:description" content="XiriBSD development spans several repositories, from the NetBSD kernel and IRIX desktop integration to emulation tools and this website.">
+    <meta property="og:url" content="https://xiribsd.org/repositories.html">
+    <meta property="og:image" content="https://xiribsd.org/assets/xiri-logo.png">
+    <meta property="og:image:alt" content="XiriBSD logo: a rainbow hexagon surrounding an orange flag">
+    <link rel="canonical" href="https://xiribsd.org/repositories.html">
+    <link rel="icon" href="assets/xiri-logo.png" type="image/png">
+    <link rel="stylesheet" href="assets/site.css">
+    <title>Development repositories — XiriBSD</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="wordmark" href="./" aria-label="XiriBSD home">Xiri<span>BSD</span></a>
+        <nav aria-label="Main navigation">
+          <a href="./#project">The project</a>
+          <a href="installation.html">Installation</a>
+          <a href="./#screenshots">Screenshots</a>
+          <a href="./#downloads">Downloads</a>
+          <a href="repositories.html" aria-current="page">GitHub</a>
+        </nav>
+      </header>
+
+      <main id="main" class="guide">
+        <header class="guide-header">
+          <p class="eyebrow">Code · Tools · Documentation</p>
+          <h1>Development repositories</h1>
+          <p class="guide-summary">XiriBSD development spans several GitHub repositories. The operating system, desktop integration, and emulation tools each have their own home. This website brings their documentation and releases together.</p>
+        </header>
+
+        <section class="guide-section" aria-labelledby="repositories-title">
+          <h2 id="repositories-title">Where the work happens</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="XiriBSD repositories and their roles">
+            <table class="guide-table">
+              <thead><tr><th scope="col">Repository</th><th scope="col">Role in XiriBSD</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a href="https://github.com/salvogendut/xiri">Xiri</a></th>
+                  <td>IRIX desktop integration, the session runtime, <code>xiriprep</code>, installer and build recipes, test tools, and project documentation.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://github.com/salvogendut/NetBSD-xiri">NetBSD-xiri</a></th>
+                  <td>The NetBSD source tree with the IRIX compatibility module, SGI drivers, and kernel changes used by XiriBSD. Development uses the <a href="https://github.com/salvogendut/NetBSD-xiri/tree/xiri"><code>xiri</code> branch</a>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://github.com/salvogendut/iris">IRIS</a></th>
+                  <td>The SGI CPU and device emulator used for development and testing. Our fork combines upstream IRIS with the project’s NetBSD support on its <a href="https://github.com/salvogendut/iris/tree/xiri"><code>xiri</code> branch</a>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://github.com/salvogendut/prismatic">Prismatic</a></th>
+                  <td>The graphical frontend for IRIS, with machine settings, disk and CD controls, the guest display, and input handling. IRIS provides the underlying emulation.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://github.com/salvogendut/xiribsd">XiriBSD</a></th>
+                  <td>This website, distribution design and implementation plans, release links, and the installation howto.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For build and contribution instructions, start with the <a href="https://github.com/salvogendut/xiri/blob/main/docs/DEVELOPMENT.md">Xiri development guide</a>. The <a href="https://github.com/salvogendut/xiri/blob/main/docs/FORKS.md">fork development guide</a> explains the integration branches and upstream updates.</p>
+          <p>Help with code, testing, or documentation is welcome. See <a href="./#collaborate">how to get involved</a>.</p>
+        </section>
+      </main>
+
+      <footer>
+        <p><span class="footer-brand">XiriBSD</span> A new chapter for SGI.</p>
+        <nav aria-label="Project resources">
+          <a href="./">Home</a>
+          <a href="https://github.com/salvogendut/xiribsd">Website source</a>
+          <a href="installation.html">Installation howto</a>
+          <a href="./#collaborate">Collaborate</a>
+          <a href="./#disclaimer">IRIX disclaimer</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

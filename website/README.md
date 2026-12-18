@@ -34,6 +34,21 @@ are unchanged copies of the screenshots taken on 2026-11-27 at 07:55:47,
 07:55:58, 07:56:27, and 07:57:54, in that order. The gallery uses two columns on larger screens and one on phones, and
 links each image to its full-size original.
 
+## Development repositories
+
+`public/repositories.html` explains the roles of Xiri, NetBSD-xiri, IRIS,
+Prismatic, and this XiriBSD repository. The GitHub navigation tab on every
+page opens this directory; the homepage's Follow development button and
+the existing pages' source links also point there. The new page retains a
+direct Website source link to this repository.
+
+Descriptions and links were checked on 2026-12-18 against the sibling
+repositories' origin URLs, Xiri's `README.md` and `docs/FORKS.md`, the IRIS
+and Prismatic READMEs, and GitHub repository metadata. NetBSD-xiri and IRIS
+have explicit links to their `xiri` integration branches, since their
+default branches are `trunk` and `main`. The page uses the existing theme
+and responsive table styles without new assets or scripts.
+
 ## Installation howto
 
 `public/installation.html` covers the standard native XiriBSD install followed
